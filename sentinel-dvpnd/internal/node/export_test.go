@@ -4,6 +4,7 @@ package node
 
 import (
 	"context"
+	"time"
 
 	"github.com/solana-foundation/solana-go/v2"
 
@@ -179,3 +180,7 @@ func ProtocolMask(names []string) (uint32, error) { return protocolMask(names) }
 func ServerOf(r *Runtime, sess *Session) service.Server { return r.serverOf(sess) }
 
 func StartServices(ctx context.Context, r *Runtime) error { return r.startServices(ctx) }
+
+func RetryAfter(ctx context.Context, delays []time.Duration, fn func(context.Context) error, onRetry func(error, time.Duration)) error {
+	return retryAfter(ctx, delays, fn, onRetry)
+}

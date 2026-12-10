@@ -115,7 +115,7 @@ func (r *Runtime) Jobs() []worker.Job {
 		{
 			Interval: syncConfigInterval,
 			Name:     "sync_config",
-			Run:      r.syncConfig,
+			Run:      r.syncConfigWithRetry,
 		},
 		{
 			Interval: refreshMetadataInterval,
