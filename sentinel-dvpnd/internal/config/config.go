@@ -3,8 +3,8 @@ package config
 import (
 	"errors"
 	"fmt"
-	"os"
 	"net/netip"
+	"os"
 	"path/filepath"
 	"reflect"
 	"runtime"

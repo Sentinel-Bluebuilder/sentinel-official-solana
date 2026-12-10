@@ -1,10 +1,10 @@
 package client
 
 import (
-	"math/bits"
 	"context"
 	"errors"
 	"fmt"
+	"math/bits"
 	"net/netip"
 	"slices"
 	"time"

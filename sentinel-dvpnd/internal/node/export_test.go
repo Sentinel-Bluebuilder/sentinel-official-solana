@@ -173,3 +173,9 @@ func SyncConfig(ctx context.Context, r *Runtime) error { return r.syncConfig(ctx
 func SyncPositions(ctx context.Context, r *Runtime) error { return r.syncPositions(ctx) }
 
 func SyncUsage(ctx context.Context, r *Runtime) error { return r.syncUsage(ctx) }
+
+func ProtocolMask(names []string) (uint32, error) { return protocolMask(names) }
+
+func ServerOf(r *Runtime, sess *Session) service.Server { return r.serverOf(sess) }
+
+func StartServices(ctx context.Context, r *Runtime) error { return r.startServices(ctx) }
