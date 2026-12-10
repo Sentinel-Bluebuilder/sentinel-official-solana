@@ -53,7 +53,7 @@ func (r *Runtime) syncConfig(ctx context.Context) error {
 
 	_, node := r.chainState()
 
-	name, err := service.ParseName(r.cfg.Service)
+	protocols, err := protocolMask(r.cfg.ServiceNames())
 	if err != nil {
 		return err
 	}
@@ -72,7 +72,6 @@ func (r *Runtime) syncConfig(ctx context.Context) error {
 	}
 	uri := apiURL(r.cfg.API.Hosts[0], r.cfg.API.Port)
 	uriBytes := []byte(uri)
-	protocols := name.Bit()
 
 	if r.cfg.PriceFeed.Enabled {
 		want = got
@@ -111,4 +110,20 @@ func (r *Runtime) syncConfig(ctx context.Context) error {
 
 func apiURL(host string, port uint16) string {
 	return "https://" + net.JoinHostPort(host, strconv.FormatUint(uint64(port), 10))
+}
+
+// protocolMask is the on-chain `protocols` value: one bit per protocol the node serves.
+func protocolMask(names []string) (uint32, error) {
+	var mask uint32
+
+	for _, text := range names {
+		name, err := service.ParseName(text)
+		if err != nil {
+			return 0, err
+		}
+
+		mask |= name.Bit()
+	}
+
+	return mask, nil
 }

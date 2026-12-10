@@ -377,7 +377,7 @@ func (r *Runtime) projectedSettled(ctx context.Context, position *Position) (uin
 
 	for i := range sessions {
 		sess := sessions[i]
-		if stats, err := r.service.PeerStats(ctx, service.PeerID(sess.PeerID)); err == nil {
+		if stats, err := r.peerStats(ctx, sess); err == nil {
 			foldStats(&sess, stats, now)
 		}
 

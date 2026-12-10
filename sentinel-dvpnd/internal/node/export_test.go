@@ -143,7 +143,9 @@ func SetInterfaceRemover(r *Runtime, remover leftover.InterfaceRemover) { r.remo
 
 func SetServerCleanup(r *Runtime, cleanup serverCleanupFunc) { r.serverCleanup = cleanup }
 
-func SetService(r *Runtime, srv service.Server) { r.service = srv }
+func SetService(r *Runtime, srv service.Server) { r.services = []service.Server{srv} }
+
+func SetServices(r *Runtime, servers ...service.Server) { r.services = servers }
 
 func SetVoucherRequestSentUnix(r *Runtime, topic string, unix int64) {
 	r.mu.Lock()
