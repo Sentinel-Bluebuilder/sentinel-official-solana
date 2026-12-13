@@ -717,6 +717,25 @@ func (r *Runtime) watchLeasePayments(
 					return
 				}
 
+				// The request carries the node's stored copy, up to a minute old: a lease funded or redeemed
+				// since differs in it. Reading the lease makes the node refresh it from the chain first.
+				if !leaseLedgerMatches(payment.lease, view.Ledger) && !leaseLedgerMatches(snapshot, view.Ledger) {
+					current, err := r.readLease(ctx, client, payment.lease)
+					if isLeaseViolation(err) {
+						r.handleLeaseViolation(ctx, payment.lease, probe, err)
+
+						return
+					}
+
+					if err != nil {
+						r.log.Warn().Err(err).Str("lease", payment.lease.Address).Msg("lease audit postponed")
+
+						continue
+					}
+
+					view = *current
+				}
+
 				err = r.auditLeasePayment(ctx, payment, view, snapshot)
 				if errors.Is(err, errLeaseNotOpen) {
 					return
